@@ -30,7 +30,7 @@ class Grid
         vector<Box> Boxes;
         Player CurrentPlayer;
 
-        void MovePlayer(int KeyMove);
+        int MovePlayer(int KeyMove);   // 0: khong di duoc, 1: di thuong, 2: day hop
         bool UndoMove();
         bool CheckLegitMove(int KeyMove);
         bool CheckWin();

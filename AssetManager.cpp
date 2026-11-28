@@ -33,6 +33,25 @@ bool AssetManager::LoadTextures()
     return true;
 }
 
+bool AssetManager::LoadAudio()
+{
+    BackgroundMusic = LoadMusicStream("Sounds/bgm.ogg");
+    MoveSound = LoadSound("Sounds/move.wav");
+    PushSound = LoadSound("Sounds/push.wav");
+    WinSound  = LoadSound("Sounds/win.wav");
+
+    if (BackgroundMusic.frameCount == 0 || MoveSound.frameCount == 0 ||
+        PushSound.frameCount == 0 || WinSound.frameCount == 0)
+    {
+        TraceLog(LOG_ERROR, "Failed to load audio");
+        return false;
+    }
+
+    BackgroundMusic.looping = true;
+    SetMusicVolume(BackgroundMusic, 0.4f);   // 0.0 - 1.0
+    return true;
+}
+
 void AssetManager::Unload()
 {
     if (BoxTexture.id != 0)
@@ -62,6 +81,18 @@ void AssetManager::Unload()
     if (MenuBackgroundTexture.id != 0)
         UnloadTexture(MenuBackgroundTexture);
 
+    if (BackgroundMusic.frameCount != 0)
+        UnloadMusicStream(BackgroundMusic);
+
+    if (MoveSound.frameCount != 0)
+        UnloadSound(MoveSound);
+
+    if (PushSound.frameCount != 0)
+        UnloadSound(PushSound);
+
+    if (WinSound.frameCount != 0)
+        UnloadSound(WinSound);
+
     BoxTexture = {};
     BoxOnTargetTexture = {};
     WallTexture = {};
@@ -71,6 +102,11 @@ void AssetManager::Unload()
     CharacterLeftTexture = {};
     CharacterRightTexture = {};
     MenuBackgroundTexture = {};
+
+    BackgroundMusic = {};
+    MoveSound = {};
+    PushSound = {};
+    WinSound = {};
 }
 
 Texture2D AssetManager::GetTexture(TextureAsset Asset) const

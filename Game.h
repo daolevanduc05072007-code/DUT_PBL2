@@ -22,8 +22,8 @@ class Game
         bool IsComplete = false;
         bool HasWonAllLevels = false;
 
-       
-        
+        bool IsMuted = false;
+        float MusicVolume = 0.4f;
     
     public:
         Game();
@@ -32,11 +32,13 @@ class Game
         void Run();
         void LoadLevel(int Index);
         void HandleInput();
+        void HandleAudioInput();
         void Update();
         bool CheckWinCondition();
 
         void Render();
         void DrawMenu();
+        void DrawAudioInfo();
         void AllLevelDone();
         void SetWinAllLevel();
 

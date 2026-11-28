@@ -27,8 +27,19 @@ class AssetManager
         Texture2D CharacterRightTexture = {};
         Texture2D MenuBackgroundTexture = {};
 
+        Music BackgroundMusic = {};
+        Sound MoveSound = {};
+        Sound PushSound = {};
+        Sound WinSound = {};
+
     public:
         bool LoadTextures();
+        bool LoadAudio();
         void Unload();
         Texture2D GetTexture(TextureAsset Asset) const;
+
+        Music& GetMusic() { return BackgroundMusic; }
+        void PlayMove() const { PlaySound(MoveSound); }
+        void PlayPush() const { PlaySound(PushSound); }
+        void PlayWin()  const { PlaySound(WinSound); }
 };

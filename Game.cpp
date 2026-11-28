@@ -6,10 +6,15 @@ const int ScreenHeight = 1080;
 Game::Game()
 {
     InitWindow(ScreenWidth, ScreenHeight, "PBL2-SOKOBAN");
+    InitAudioDevice();
     SetExitKey(KEY_ESCAPE);
     if (!Assets.LoadTextures())
     {
         TraceLog( LOG_ERROR , "Some game textures could not be loaded ");
+    }
+    if (Assets.LoadAudio())
+    {
+        PlayMusicStream(Assets.GetMusic());
     }
     SetTargetFPS(120);
     GridInstance = nullptr;
@@ -21,6 +26,7 @@ Game::~Game()
 {
     delete GridInstance;
     Assets.Unload();
+    CloseAudioDevice();
     CloseWindow();
 }
 
@@ -28,6 +34,7 @@ void Game::Run()
 {
     while (!WindowShouldClose())
     {
+        UpdateMusicStream(Assets.GetMusic());
         HandleInput();
         Update();
         BeginDrawing();
@@ -48,8 +55,40 @@ void Game::LoadLevel(int Index)
     GridInstance = new Grid(LevelData, ScreenWidth, ScreenHeight);
 }
 
+void Game::HandleAudioInput()
+{
+    // M: tat/bat toan bo am thanh (ca nhac nen lan hieu ung)
+    if (IsKeyPressed(KEY_M))
+    {
+        IsMuted = !IsMuted;
+        SetMasterVolume(IsMuted ? 0.0f : 1.0f);
+    }
+
+    // - / = : giam/tang am luong nhac nen theo buoc 10%
+    bool Changed = false;
+    if (IsKeyPressed(KEY_MINUS) || IsKeyPressed(KEY_KP_SUBTRACT))
+    {
+        MusicVolume -= 0.1f;
+        Changed = true;
+    }
+    if (IsKeyPressed(KEY_EQUAL) || IsKeyPressed(KEY_KP_ADD))
+    {
+        MusicVolume += 0.1f;
+        Changed = true;
+    }
+
+    if (Changed)
+    {
+        if (MusicVolume < 0.0f) MusicVolume = 0.0f;
+        if (MusicVolume > 1.0f) MusicVolume = 1.0f;
+        SetMusicVolume(Assets.GetMusic(), MusicVolume);
+    }
+}
+
 void Game::HandleInput()
 {
+    HandleAudioInput();
+
     if (CurrentState == GameState::Menu)
     {
         if (IsKeyPressed(KEY_ENTER))
@@ -96,29 +135,34 @@ void Game::HandleInput()
 
     if (GridInstance != nullptr)
     {
+        int Result = 0; // 0: khong di duoc, 1: di thuong, 2: day hop
+
         if (IsKeyPressed(KEY_UP))
-        {
-            GridInstance->MovePlayer(0);
-        }
+            Result = GridInstance->MovePlayer(0);
         else if (IsKeyPressed(KEY_DOWN))
-        {
-            GridInstance->MovePlayer(1);
-        }
+            Result = GridInstance->MovePlayer(1);
         else if (IsKeyPressed(KEY_LEFT))
-        {
-            GridInstance->MovePlayer(2);
-        }
+            Result = GridInstance->MovePlayer(2);
         else if (IsKeyPressed(KEY_RIGHT))
-        {
-            GridInstance->MovePlayer(3);
-        }
+            Result = GridInstance->MovePlayer(3);
+
+        if (Result == 1)
+            Assets.PlayMove();
+        else if (Result == 2)
+            Assets.PlayPush();
     }
 }
 
 void Game::Update()
 {
-    if (CheckWinCondition())
+    if (CurrentState != GameState::Playing)
+        return;
+
+    if (!IsComplete && CheckWinCondition())
+    {
         IsComplete = true;
+        Assets.PlayWin();
+    }
 }
 
 bool Game::CheckWinCondition()
@@ -131,12 +175,14 @@ void Game::Render()
     if (CurrentState == GameState::Menu)
     {
         DrawMenu();
+        DrawAudioInfo();
         return;
     }
 
     if (GridInstance != nullptr)
     {
         GridInstance->Draw(Assets);
+        DrawAudioInfo();
 
         const char* LevelText = TextFormat("LEVEL %d / %d", CurrentLevel + 1, Levels.GetSizeLevel());
         int LevelFontSize = 32;
@@ -195,6 +241,18 @@ void Game::Render()
 
         DrawText(SubText, SubXPos, SubYPos, SubFontSize, WHITE);
     }
+}
+
+void Game::DrawAudioInfo()
+{
+    const int FontSize = 20;
+    int Percent = static_cast<int>(MusicVolume * 100.0f + 0.5f);
+
+    const char* Text = IsMuted
+        ? "M : Sound OFF   |   - / = : Volume"
+        : TextFormat("M : Sound ON   |   - / = : Volume %d%%", Percent);
+
+    DrawText(Text, 20, ScreenHeight - 40, FontSize, YELLOW);
 }
 
 void Game::DrawMenu()

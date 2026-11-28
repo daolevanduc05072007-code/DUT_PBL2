@@ -45,7 +45,7 @@ Grid::Grid(vector<string>& LevelData, const int& ScreenWidth, const int& ScreenH
 
 }
 
-void Grid::MovePlayer(int KeyMove)
+int Grid::MovePlayer(int KeyMove)
 {
 
     PlayerDirection NewDireciton;
@@ -56,7 +56,7 @@ void Grid::MovePlayer(int KeyMove)
         case 1: NewDireciton = PlayerDirection::Down;   break;
         case 2: NewDireciton = PlayerDirection::Left;   break;
         case 3: NewDireciton = PlayerDirection::Right;  break;
-        default: return;
+        default: return 0;
     }
 
     MoveState PreviousState{CurrentPlayer, Boxes};
@@ -65,6 +65,17 @@ void Grid::MovePlayer(int KeyMove)
 
     if (CheckLegitMove(KeyMove))
     {
+        // Neu vi tri Boxes khac trang thai truoc do thi da day hop
+        bool Pushed = false;
+        for (size_t i = 0; i < Boxes.size(); ++i)
+        {
+            if (Boxes[i].GetX() != PreviousState.BoxStates[i].GetX() ||
+                Boxes[i].GetY() != PreviousState.BoxStates[i].GetY())
+            {
+                Pushed = true;
+                break;
+            }
+        }
 
         MoveHistory.push_back(PreviousState);
         MoveCount++;
@@ -77,8 +88,10 @@ void Grid::MovePlayer(int KeyMove)
                             OffsetY
                         );
         CurrentPlayer.SetDirection(NewDireciton);
-        
+
+        return Pushed ? 2 : 1;
     }
+    return 0;
 }
 
 bool Grid::CheckLegitMove(int KeyMove)

@@ -1,3 +1,4 @@
+#pragma once
 #include"Entity.h"
 #include"AssetManager.h"
 class Box : public Entity
