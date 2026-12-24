@@ -1,6 +1,6 @@
 #pragma once
-#include"Entity.h"
-#include"AssetManager.h"
+#include"06_Entity.h"
+#include"01_PictureManager.h"
 class Box : public Entity
 {
     private:
@@ -12,5 +12,5 @@ class Box : public Entity
         void SetY(int Y);
         void SetOnTarget(bool Status);
 
-        void Draw(const AssetManager& Assets) override;
+        void Draw(const PictureManager& Assets) const override;
 };

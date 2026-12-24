@@ -1,12 +1,12 @@
-#include"Player.h"
-#include"AssetManager.h"
+#include"07_Player.h"
+#include"01_PictureManager.h"
 
 Player::Player() : Entity( 0 , 0 , 0 , 0 , 0 ) {}
 
 Player::Player(int X, int Y, int CellSize, int OffsetX, int OffsetY)
     : Entity(X, Y, CellSize, OffsetX, OffsetY) {}
 
-void Player::Draw(const AssetManager& Assets)
+void Player::Draw(const PictureManager& Assets) const
 {
     int PlayerX = OffsetX + X * CellSize;
     int PlayerY = OffsetY + Y * CellSize;
@@ -35,10 +35,7 @@ void Player::Draw(const AssetManager& Assets)
     Texture2D Texture = Assets.GetTexture(Asset);
 
     if (Texture.id == 0)
-    {
-        DrawRectangle(PlayerX, PlayerY, CellSize, CellSize, PlayerColor);
         return;
-    }
 
     Rectangle Source = 
     {

@@ -7,11 +7,15 @@ using namespace std;
 class Level
 {
     private:
-        vector<vector<string>> LevelData;
+
+        vector<vector<string>> AllLevels;
 
     public:
+
         Level();
+        ~Level() = default;
+
         int GetSizeLevel() const;
-        vector<string>& GetLevel(int Index);
+        const vector<string>& GetLevel(int Index) const;
 
 };

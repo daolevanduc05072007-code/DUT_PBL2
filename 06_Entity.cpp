@@ -1,4 +1,4 @@
-#include"Entity.h"
+#include"06_Entity.h"
 
 Entity::Entity(int X, int Y, int CellSize, int OffsetX, int OffsetY)
 {

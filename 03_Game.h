@@ -1,9 +1,10 @@
 #pragma once
 #include<raylib.h>
-#include"Grid.h"
-#include"Level.h"
-#include"Colour.h"
-#include"AssetManager.h"
+#include"05_Grid.h"
+#include"04_Level.h"
+#include"01_PictureManager.h"
+#include"00_AudioManager.h"
+
 
 enum class GameState
 {
@@ -11,21 +12,25 @@ enum class GameState
     Playing
 
 };
+
 class Game
 {
     private:
-        Grid* GridInstance;
         Level Levels;
+        Grid GridInstance;
         GameState CurrentState = GameState::Menu;
-        AssetManager Assets;
+        PictureManager Pictures;
+        AudioManager Audios;
         int CurrentLevel = 0;
         bool IsComplete = false;
         bool HasWonAllLevels = false;
+        const char* HintMessage = nullptr;
 
-        bool IsMuted = false;
-        float MusicVolume = 0.4f;
-    
+        bool AllLevelsCompleted() const;
+        void PlayMoveSound(MoveResult Result);
+
     public:
+
         Game();
         ~Game();
 
@@ -39,7 +44,6 @@ class Game
         void Render();
         void DrawMenu();
         void DrawAudioInfo();
-        void AllLevelDone();
         void SetWinAllLevel();
 
 };

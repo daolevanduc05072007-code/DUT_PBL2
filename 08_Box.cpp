@@ -1,4 +1,4 @@
-#include"Box.h"
+#include"08_Box.h"
 
 Box::Box(int X, int Y, int CellSize, int OffsetX, int OffsetY)
     : Entity(X, Y, CellSize, OffsetX, OffsetY) {}
@@ -12,7 +12,7 @@ void Box::SetOnTarget(bool Status)
     IsOnTarget = Status;
 }
 
-void Box::Draw(const AssetManager& Assets)
+void Box::Draw(const PictureManager& Assets) const
 {
     TextureAsset Image = IsOnTarget ? TextureAsset::BoxOnTarget : TextureAsset::Box;
     Texture2D Texture = Assets.GetTexture(Image);

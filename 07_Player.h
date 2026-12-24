@@ -1,5 +1,5 @@
 #pragma once
-#include"Entity.h"
+#include"06_Entity.h"
 
 
 enum PlayerDirection
@@ -9,6 +9,7 @@ enum PlayerDirection
     Left,
     Right
 };
+
 class Player : public Entity
 {
     private:
@@ -21,5 +22,5 @@ class Player : public Entity
         void SetDirection(PlayerDirection NewDirection );
         PlayerDirection GetDirection()  const;
         
-        void Draw(const AssetManager& Assets) override;
+        void Draw(const PictureManager& Assets) const override;
 };

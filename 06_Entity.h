@@ -1,7 +1,8 @@
+
 #pragma once
 #include<raylib.h>
-#include"Colour.h"
-class AssetManager;
+#include"09_Colour.h"
+class PictureManager;
 class Entity
 {
     protected:
@@ -15,7 +16,7 @@ class Entity
         Entity(int X, int Y, int CellSize, int OffsetX, int OffsetY);
         int GetX() const;
         int GetY() const;
-        virtual void Draw(const AssetManager& Assets) = 0;
+        virtual void Draw(const PictureManager& Assets) const = 0;
         virtual ~Entity() {}    
 
 };
