@@ -100,6 +100,8 @@ void Game::HandleInput()
         return;
     }
 
+    if ( HasWonAllLevels == 1 )
+        return;
     if (IsKeyPressed(KEY_V) || IsKeyPressed(KEY_Z))
     {
         HintMessage = nullptr;
@@ -363,7 +365,7 @@ void Game::DrawMenu()
     DrawRectangle(0, 0, ScreenWidth, ScreenHeight, Fade(BLACK, 0.2f));
 
     const char* Title = "PBL2: SOKOBAN GAME";
-    const char* StudentName = "DAO LE VAN DUC - LE TUC TRI";
+    const char* StudentName = "DAO LE VAN DUC - DUONG TUC TRI";
     const char* ClassName = "25T_DT1";
     const char* Prompt = "PRESS [ENTER] TO START";
 
