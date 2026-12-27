@@ -81,10 +81,7 @@ int ManhattanHeuristic::EstimateMove(
 }
 
 
-AStarSolver::AStarSolver(
-                            int MaxExpandedNodes
-                        )
-                        : Estimator(), MaxExpandedNodes(MaxExpandedNodes)
+AStarSolver::AStarSolver( int MaxExpandedNodes ): Estimator(), MaxExpandedNodes(MaxExpandedNodes)
 {}
 
 std::string AStarSolver::MakeKey( const Grid::MoveState& State )
@@ -99,7 +96,7 @@ std::string AStarSolver::MakeKey( const Grid::MoveState& State )
     std::string Key;
 
 
-    Key += std::to_string(State.PlayerState.GetX()) + "," + std::to_string(State.PlayerState.GetY()) + ";";
+    Key += std::to_string(State.PlayerState.GetX()) + "," + std::to_string(State.PlayerState.GetY());
 
 
     for ( const std::pair<int, int >& Position : BoxPositions )

@@ -21,10 +21,9 @@ Grid::Grid(const vector<string>& LevelRows, const int& ScreenWidth, const int& S
     OffsetY = (ScreenHeight - RowCount * CellSize) / 2;
 
     vector<TileType> TempRow(MaxCol, TileType::Floor);
+
     for (int Row = 0; Row < RowCount; ++Row)
-    {
         FloorMap.push_back(TempRow);
-    }
 
     for (int Row = 0; Row < RowCount; ++Row)
     {

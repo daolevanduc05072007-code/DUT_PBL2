@@ -1,5 +1,6 @@
 #pragma once
 #include<raylib.h>
 
-extern const Color BackgroundColor;
-extern const Color TargetColor;
+// extern: chỉ khai báo, giá trị thật nằm trong 09_Colour.cpp.
+extern const Color BackgroundColor;  // màu nền cửa sổ
+extern const Color TargetColor;  // màu chấm tròn ở ô đích

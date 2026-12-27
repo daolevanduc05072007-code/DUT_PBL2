@@ -71,24 +71,17 @@ void Game::PlayMoveSound(MoveResult Result)
     }
 }
 
-void Game::HandleAudioInput()
+void Game::HandleInput()
 {
-
     if (IsKeyPressed(KEY_M))
     {
         Audios.ToggleMute();
     }
 
-
     if (IsKeyPressed(KEY_MINUS) || IsKeyPressed(KEY_KP_SUBTRACT))
         Audios.AdjustVolume(-0.1f);
     if (IsKeyPressed(KEY_EQUAL) || IsKeyPressed(KEY_KP_ADD))
         Audios.AdjustVolume(0.1f);
-}
-
-void Game::HandleInput()
-{
-    HandleAudioInput();
 
     if (CurrentState == GameState::Menu)
     {
@@ -102,7 +95,7 @@ void Game::HandleInput()
 
     if ( HasWonAllLevels == 1 )
         return;
-    if (IsKeyPressed(KEY_V) || IsKeyPressed(KEY_Z))
+    if (IsKeyPressed(KEY_V) )
     {
         HintMessage = nullptr;
         if (GridInstance.UndoMove())
